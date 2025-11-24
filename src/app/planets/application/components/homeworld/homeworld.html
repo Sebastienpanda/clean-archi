@@ -1,0 +1,20 @@
+@if (planet(); as planet) {
+    <article class="rounded-lg bg-base-200 p-4 shadow-md">
+        <h3 class="mb-2 text-lg font-bold text-primary">
+            @if (planet.name === "unknown") {
+                Inconnu
+            } @else {
+                {{ planet.name }}
+            }
+        </h3>
+        <span class="font-semibold">Population :
+            @if (planet.population === "unknown") {
+                Inconnu
+            } @else {
+                {{ planet.population }}
+            }
+            </span>
+    </article>
+} @else {
+    <p class="text-center">Chargement de la planète...</p>
+}

@@ -1,0 +1,5 @@
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+    @for (people of _peoplesList(); track people.id) {
+        <app-people-list [_peopleList]="people" (_peopleSelected)="onPeopleSelected($event)"/>
+    }
+</div>

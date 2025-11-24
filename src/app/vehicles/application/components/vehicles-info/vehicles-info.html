@@ -1,0 +1,14 @@
+@if (_vehiclesUrls().length === 0) {
+    <p class="text-sm italic text-base-content/70">Aucun véhicule</p>
+} @else if (vehicles().length > 0) {
+    <div class="space-y-2">
+        @for (v of vehicles(); track v.name) {
+            <article class="rounded-lg bg-base-200 p-4 shadow-md">
+                <h3 class="mb-2 text-lg font-bold text-primary">{{ v.name }}</h3>
+                <span class="font-semibold">Modèle : {{ v.model }}</span>
+            </article>
+        }
+    </div>
+} @else {
+    <p class="text-center">Chargement des véhicules...</p>
+}

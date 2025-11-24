@@ -1,0 +1,22 @@
+<div class="modal modal-open">
+    <div class="modal-box max-w-3xl">
+        <button
+            (click)="onClose()"
+            aria-label="Fermer"
+            class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+            type="button">
+            ✕
+        </button>
+
+        <h2 class="mb-4 text-xl font-bold">{{ _title() }}</h2>
+
+        <div class="space-y-6">
+            <ng-content/>
+        </div>
+
+        <div class="modal-action">
+            <button (click)="onClose()" class="btn" type="button">Fermer</button>
+        </div>
+    </div>
+    <div (click)="onClose()" class="modal-backdrop bg-black/50"></div>
+</div>

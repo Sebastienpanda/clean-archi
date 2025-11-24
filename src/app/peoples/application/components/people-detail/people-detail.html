@@ -1,0 +1,32 @@
+<app-modal (_close)="onClose()" [_title]="_people().name">
+    <section>
+        <h3 class="mb-3 text-lg font-semibold">Planète d'origine</h3>
+        <app-homeworld [_homeworldUrl]="_people().homeworld"/>
+    </section>
+
+    <section>
+        <h3 class="mb-3 text-lg font-semibold">Espèce</h3>
+        <app-species-info [_speciesUrls]="_people().species"/>
+    </section>
+
+    <section>
+        <h3 class="mb-3 text-lg font-semibold">Véhicules</h3>
+        <app-vehicles-info [_vehiclesUrls]="_people().vehicles"/>
+    </section>
+
+    <section>
+        <h3 class="mb-3 text-lg font-semibold">Vaisseaux</h3>
+        <app-starships-info [_starshipsUrls]="_people().starships"/>
+    </section>
+
+    <section>
+        <h3 class="mb-3 text-lg font-semibold">Films</h3>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            @for (film of films(); track film.episode_id) {
+                <app-film-list [_film]="film"/>
+            } @empty {
+                <p class="text-center">Chargement des films...</p>
+            }
+        </div>
+    </section>
+</app-modal>

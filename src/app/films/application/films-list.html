@@ -1,0 +1,26 @@
+<div class="modal modal-open" role="dialog" aria-modal="true">
+    <div class="modal-box max-w-3xl">
+        <button
+            type="button"
+            class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+            (click)="onClose()"
+            aria-label="Fermer">
+            ✕
+        </button>
+
+        <h2 class="mb-4 text-xl font-bold">Films de {{ _peopleName() }}</h2>
+
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            @for (film of films(); track film.episode_id) {
+                <app-film-list [_film]="film"/>
+            } @empty {
+                <p class="text-center">Chargement des films...</p>
+            }
+        </div>
+
+        <div class="modal-action">
+            <button type="button" class="btn" (click)="onClose()">Fermer</button>
+        </div>
+    </div>
+    <div class="modal-backdrop bg-black/50" (click)="onClose()"></div>
+</div>

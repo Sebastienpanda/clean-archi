@@ -1,0 +1,18 @@
+<article data-testid="people-item" class="rounded-lg bg-base-200 p-4 shadow-md">
+    <button
+        type="button"
+        (click)="onSelect()"
+        class="mb-3 w-full cursor-pointer rounded-md bg-primary px-4 py-2 text-left text-primary-content transition-colors hover:bg-primary-focus focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+        <h2 class="text-xl font-bold">{{ _peopleList().name }}</h2>
+    </button>
+
+    <ul class="space-y-1 text-sm">
+        <li><span class="font-semibold">Taille :</span> {{ _peopleList().height }}</li>
+        <li><span class="font-semibold">Poids :</span> {{ _peopleList().mass }}</li>
+        <li><span class="font-semibold">Date de naissance :</span> {{ _peopleList().birth_year }}</li>
+        <li><span class="font-semibold">Couleurs de la chevelure :</span> {{ _peopleList().hair_color }}</li>
+        <li><span class="font-semibold">Couleurs de peau :</span> {{ _peopleList().skin_color }}</li>
+        <li><span class="font-semibold">Couleurs des yeux :</span> {{ _peopleList().eye_color }}</li>
+        <li><span class="font-semibold">Genre :</span> {{ _peopleList().gender }}</li>
+    </ul>
+</article>
